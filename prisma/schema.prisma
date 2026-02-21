@@ -1,0 +1,151 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Admin Users
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String   // Hashed password
+  name      String?
+  createdAt DateTime @default(now())
+}
+
+// Global Settings (One row only)
+model SiteSettings {
+  id                    Int      @id @default(1)
+  brandName             String
+  tagline               String
+  logoUrl               String?
+  primaryPhone          String
+  secondaryPhone        String?
+  whatsappNumber        String
+  whatsappDefaultMessage String
+  address               String
+  email                 String
+  theme                 Json     // Store colors/accents
+  socialLinks           Json     // Array of links
+}
+
+// Nav Links
+model NavLink {
+  id          Int     @id @default(autoincrement())
+  label       String
+  href        String
+  order       Int
+  type        String  // INTERNAL, EXTERNAL, TEL, WHATSAPP
+  isPrimaryCTA Boolean @default(false)
+  isEnabled   Boolean @default(true)
+}
+
+// Home Pages and Sections
+model Page {
+  id        Int       @id @default(autoincrement())
+  slug      String    @unique // 'home', 'about', etc.
+  sections  Section[]
+}
+
+model Section {
+  id          Int      @id @default(autoincrement())
+  type        String   // HERO, FEATURES, OFFERS, ACCOMMODATIONS, etc.
+  title       String?
+  subtitle    String?
+  isEnabled   Boolean  @default(true)
+  content     Json     // Type-specific JSON
+  images      Json?    // Array of image references
+  ctaButtons  Json?    // Array of CTA definitions
+  order       Int
+  pageId      Int
+  page        Page     @relation(fields: [pageId], references: [id])
+}
+
+// Accommodations
+model Accommodation {
+  id               Int       @id @default(autoincrement())
+  name             String
+  slug             String    @unique
+  shortDescription String
+  images           Json      // Array of URLs
+  pricePerNight    Float
+  amenities        Json      // Array of strings
+  maxGuests        Int
+  isAvailable      Boolean   @default(true)
+  bookings         Booking[]
+}
+
+model GalleryImage {
+  id          Int      @id @default(autoincrement())
+  title       String
+  imageUrl    String
+  category    String   // e.g., Trekking, Rooms, River, Food
+  sortOrder   Int      @default(0)
+}
+
+model Activity {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  imageId     String?
+  slug        String   @unique
+  difficulty  String?
+  duration    String?
+  priceFrom   Float?
+}
+
+model Attraction {
+  id             Int     @id @default(autoincrement())
+  title          String
+  description    String
+  distanceKmText String
+  imageId        String?
+}
+
+model Testimonial {
+  id            Int      @id @default(autoincrement())
+  name          String
+  cityCountry   String
+  quote         String
+  rating        Int      @default(5)
+  avatarImageId String?
+}
+
+// Booking + Promo
+model PromoCode {
+  id               Int       @id @default(autoincrement())
+  code             String    @unique
+  title            String
+  description      String
+  discountType     String    // PERCENT, FLAT
+  discountValue    Float
+  minBookingAmount Float?
+  validFrom        DateTime
+  validTo          DateTime
+  isActive         Boolean   @default(true)
+}
+
+model Booking {
+  id               Int       @id @default(autoincrement())
+  customerName     String
+  phone            String
+  email            String
+  checkIn          DateTime?
+  checkOut         DateTime?
+  visitDate        DateTime?
+  guestsAdults     Int
+  guestsKids       Int
+  accommodationId  Int?
+  accommodation    Accommodation? @relation(fields: [accommodationId], references: [id])
+  packageId        Int?      // Relation to a PackageOffer model
+  promoCode        String?
+  subtotal         Float
+  discount         Float
+  total            Float
+  status           String    @default("PENDING") // PENDING, CONFIRMED, CANCELLED
+  paymentStatus    String    @default("UNPAID")  // UNPAID, PAID, FAILED, REFUNDED
+  createdAt        DateTime  @default(now())
+}
