@@ -36,7 +36,7 @@ export async function GET(
                 priceBanner: "₹1499 / day"
               },
               images: [
-                { url: "https://images.unsplash.com/photo-1542314831-c6a4d14effd5?auto=format&fit=crop&q=80", alt: "Himalayas" }
+                { url: "https://images.unsplash.com/photo-1542314831-c6a4d14effd5?auto=format&fit=crop&q=80", alt: "Virgin Destination" }
               ],
               ctaButtons: [
                 { label: "Book Now", href: "/booking", primary: true },

@@ -28,7 +28,7 @@ interface UnknownSection {
   isEnabled: boolean;
 }
 
-type Section = HeroSectionData | FeaturesSectionData | UnknownSection;
+export type Section = HeroSectionData | FeaturesSectionData | UnknownSection;
 
 export default function SectionRenderer({ section }: { section: Section }) {
   if (!section.isEnabled) return null;

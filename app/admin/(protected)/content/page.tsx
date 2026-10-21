@@ -2,7 +2,7 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/authOptions";
 import prisma from "@/lib/prisma";
 import { redirect } from "next/navigation";
-import ContentManager from "./ContentManager";
+import ContentManager, { SectionData, PageData } from "./ContentManager";
 
 export default async function AdminContentPage() {
   const session = await getServerSession(authOptions);
@@ -22,21 +22,23 @@ export default async function AdminContentPage() {
     orderBy: { slug: "asc" },
   });
 
-  // Prisma returns standard types that Next.js component serialization generally handles well,
-  // except sometimes for Decimal/Date objects. We only care about page slugs/ids and string items for now.
-  // Converting pages and sections to simple JS arrays just in case to avoid 'Only plain objects can be passed to Client Components from Server Components' errors if any Date/relational complexity sneaks in.
-  
-  const serializedSections = sections.map(s => ({
+  const serializedSections: SectionData[] = sections.map((s) => ({
     id: s.id,
     type: s.type,
     title: s.title,
+    subtitle: s.subtitle,
     isEnabled: s.isEnabled,
-    page: { id: s.page.id, slug: s.page.slug }
+    order: s.order,
+    pageId: s.pageId,
+    content: s.content,
+    images: s.images,
+    ctaButtons: s.ctaButtons,
+    page: { id: s.page.id, slug: s.page.slug },
   }));
 
-  const serializedPages = pages.map(p => ({
+  const serializedPages: PageData[] = pages.map((p) => ({
     id: p.id,
-    slug: p.slug
+    slug: p.slug,
   }));
 
   return <ContentManager initialSections={serializedSections} pages={serializedPages} />;

@@ -3,7 +3,9 @@ import prisma from '@/lib/prisma';
 
 export async function GET() {
   try {
-    const activities = await prisma.activity.findMany();
+    const activities = await prisma.activity.findMany({
+      orderBy: [{ isFeatured: 'desc' }, { id: 'asc' }],
+    });
     
     if (activities.length === 0 && process.env.NODE_ENV !== 'production') {
       return NextResponse.json([

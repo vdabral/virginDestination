@@ -3,6 +3,29 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/authOptions";
 import prisma from "@/lib/prisma";
 
+export async function GET() {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const sections = await prisma.section.findMany({
+      include: { page: true },
+      orderBy: [
+        { pageId: "asc" },
+        { order: "asc" },
+      ],
+    });
+
+    return NextResponse.json(sections);
+  } catch (error: unknown) {
+    console.error("Error fetching sections:", error);
+    const errorMessage = error instanceof Error ? error.message : "Internal Server Error";
+    return NextResponse.json({ error: errorMessage }, { status: 500 });
+  }
+}
+
 export async function POST(request: Request) {
   try {
     const session = await getServerSession(authOptions);
@@ -22,15 +45,15 @@ export async function POST(request: Request) {
 
     // Determine order
     const existingSections = await prisma.section.findMany({
-      where: { pageId: parseInt(pageId.toString()) },
-      orderBy: { order: 'desc' },
+      where: { pageId: parseInt(pageId.toString(), 10) },
+      orderBy: { order: "desc" },
       take: 1,
     });
-    const order = existingSections.length > 0 ? existingSections[0].order + 1 : 0;
+    const order = existingSections.length > 0 ? existingSections[0].order + 1 : 1;
 
     const newSection = await prisma.section.create({
       data: {
-        pageId: parseInt(pageId.toString()),
+        pageId: parseInt(pageId.toString(), 10),
         type,
         title: title || null,
         subtitle: subtitle || null,
@@ -39,6 +62,9 @@ export async function POST(request: Request) {
         images: images || [],
         ctaButtons: ctaButtons || [],
         order,
+      },
+      include: {
+        page: true,
       },
     });
 

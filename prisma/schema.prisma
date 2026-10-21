@@ -82,6 +82,7 @@ model GalleryImage {
   id          Int      @id @default(autoincrement())
   title       String
   imageUrl    String
+  images      Json?    // Array of image URLs
   category    String   // e.g., Trekking, Rooms, River, Food
   sortOrder   Int      @default(0)
 }
@@ -91,18 +92,45 @@ model Activity {
   title       String
   description String
   imageId     String?
+  images      Json?    // Array of image URLs
   slug        String   @unique
   difficulty  String?
   duration    String?
   priceFrom   Float?
+  isFeatured  Boolean  @default(true)
 }
 
 model Attraction {
-  id             Int     @id @default(autoincrement())
-  title          String
-  description    String
-  distanceKmText String
-  imageId        String?
+  id               Int      @id @default(autoincrement())
+  title            String
+  description      String
+  distanceKmText   String
+  imageId          String?
+  images           Json?    // Array of image URLs
+  fullDetails      String?
+  highlights       Json?
+  bestTimeToVisit  String?
+  dayTourAvailable Boolean  @default(true)
+  order            Int      @default(0)
+  createdAt        DateTime @default(now())
+}
+
+model PackageOffer {
+  id              Int      @id @default(autoincrement())
+  title           String
+  description     String
+  discountBadge   String
+  savingsText     String
+  priceFrom       String
+  priceTo         String
+  image           String
+  images          Json?    // Array of image URLs
+  backgroundColor String?  @default("bg-gradient-to-br from-green-500 to-emerald-600")
+  expiresIn       String?  @default("Limited Time")
+  inclusions      Json?
+  isFeatured      Boolean  @default(true)
+  order           Int      @default(0)
+  createdAt       DateTime @default(now())
 }
 
 model Testimonial {

@@ -4,25 +4,41 @@ import prisma from '@/lib/prisma';
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { customerName, phone, email, checkIn, checkOut, guestsAdults, guestsKids, promoCode } = body;
+    const { customerName, phone, email, checkIn, checkOut, guestsAdults, guestsKids, promoCode, accommodationId } = body;
 
     // Very basic validation
     if (!customerName || !phone || !email || !checkIn || !guestsAdults) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
+    const inDate = new Date(checkIn);
+    const outDate = checkOut ? new Date(checkOut) : new Date(inDate.getTime() + 24 * 60 * 60 * 1000);
+    const nights = Math.max(1, Math.round((outDate.getTime() - inDate.getTime()) / (1000 * 60 * 60 * 24)));
+
+    let pricePerNight = 1499;
+    let validAccId: number | null = null;
+    if (accommodationId) {
+      const parsedId = parseInt(accommodationId.toString(), 10);
+      const acc = await prisma.accommodation.findUnique({ where: { id: parsedId } });
+      if (acc) {
+        pricePerNight = acc.pricePerNight;
+        validAccId = acc.id;
+      }
+    }
+
+    const subtotal = pricePerNight * nights;
     let discount = 0;
-    // Basic stub logic: assume base total is ₹1499 * guestsAdults
-    const subtotal = 1499 * guestsAdults;
     
-    // In a real scenario, we'll validate the promoCode again right before booking insertion
+    // Validate the promoCode
     if (promoCode) {
-       const promo = await prisma.promoCode.findUnique({ where: { code: promoCode.toUpperCase() } });
+       const promo = await prisma.promoCode.findUnique({ where: { code: promoCode.toString().toUpperCase().trim() } });
        if (promo && promo.isActive) {
-           if (promo.discountType === 'PERCENT') {
-               discount = subtotal * (promo.discountValue / 100);
-           } else {
-               discount = promo.discountValue;
+           if (!promo.minBookingAmount || subtotal >= promo.minBookingAmount) {
+             if (promo.discountType === 'PERCENT') {
+                 discount = (subtotal * promo.discountValue) / 100;
+             } else {
+                 discount = promo.discountValue;
+             }
            }
        }
     }
@@ -31,14 +47,15 @@ export async function POST(request: NextRequest) {
 
     const booking = await prisma.booking.create({
       data: {
-        customerName,
-        phone,
-        email,
-        checkIn: new Date(checkIn),
-        checkOut: checkOut ? new Date(checkOut) : null,
+        customerName: customerName.trim(),
+        phone: phone.trim(),
+        email: email.trim(),
+        checkIn: inDate,
+        checkOut: outDate,
         guestsAdults: parseInt(guestsAdults, 10),
         guestsKids: parseInt(guestsKids || '0', 10),
-        promoCode: promoCode || null,
+        accommodationId: validAccId,
+        promoCode: promoCode ? promoCode.toString().toUpperCase().trim() : null,
         subtotal,
         discount,
         total,
