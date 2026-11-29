@@ -3,6 +3,7 @@
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { contactInfo } from '@/lib/northernHimalayas';
 import {
   Calendar,
   CreditCard,
@@ -30,15 +31,12 @@ function BookingContent() {
   const preselectedPromo = searchParams.get('promo');
 
   const [accommodations, setAccommodations] = useState<AccommodationOption[]>([]);
-  const [selectedAccId, setSelectedAccId] = useState<string>(preselectedAccId || '');
+  const [selectedAccId, setSelectedAccId] = useState<string>(() => preselectedAccId || '');
 
   // Dates
-  const today = new Date().toISOString().split('T')[0];
-  const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split('T')[0];
-  const dayAfterTomorrow = new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString().split('T')[0];
-
-  const [checkIn, setCheckIn] = useState(tomorrow);
-  const [checkOut, setCheckOut] = useState(dayAfterTomorrow);
+  const [today] = useState(() => new Date().toISOString().split('T')[0]);
+  const [checkIn, setCheckIn] = useState(() => new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split('T')[0]);
+  const [checkOut, setCheckOut] = useState(() => new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString().split('T')[0]);
   const [adults, setAdults] = useState('2');
   const [kids, setKids] = useState('0');
 
@@ -48,7 +46,7 @@ function BookingContent() {
   const [phone, setPhone] = useState('');
 
   // Promo Code
-  const [promoCode, setPromoCode] = useState(preselectedPromo ? preselectedPromo.toUpperCase() : '');
+  const [promoCode, setPromoCode] = useState(() => preselectedPromo ? preselectedPromo.toUpperCase() : '');
   const [appliedPromo, setAppliedPromo] = useState<{
     code: string;
     title: string;
@@ -74,34 +72,29 @@ function BookingContent() {
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) {
           setAccommodations(data);
-          if (!selectedAccId && !preselectedRoom && data[0]) {
-            setSelectedAccId(data[0].id.toString());
-          } else if (preselectedRoom) {
-            const found = data.find(
-              (a) =>
-                a.name.toLowerCase().includes(preselectedRoom.toLowerCase()) ||
-                a.slug.toLowerCase().includes(preselectedRoom.toLowerCase())
-            );
-            if (found) setSelectedAccId(found.id.toString());
-          }
+          setSelectedAccId((current) => {
+            if (current) return current;
+            if (preselectedRoom) {
+              const found = data.find(
+                (a: AccommodationOption) =>
+                  a.name.toLowerCase().includes(preselectedRoom.toLowerCase()) ||
+                  a.slug.toLowerCase().includes(preselectedRoom.toLowerCase())
+              );
+              if (found) return found.id.toString();
+            }
+            return data[0]?.id.toString() || '';
+          });
         }
       } catch (err) {
         console.error('Failed to load accommodations', err);
       }
     }
     loadAccommodations();
-  }, [selectedAccId, preselectedRoom]);
-
-  useEffect(() => {
-    if (preselectedAccId) {
-      setSelectedAccId(preselectedAccId);
-    }
-  }, [preselectedAccId]);
+  }, [preselectedRoom]);
 
   useEffect(() => {
     if (preselectedPromo) {
       const code = preselectedPromo.trim().toUpperCase();
-      setPromoCode(code);
       fetch(`/api/public/promos?code=${encodeURIComponent(code)}`)
         .then((res) => res.json())
         .then((data) => {
@@ -110,7 +103,7 @@ function BookingContent() {
             setPromoError('');
           }
         })
-        .catch(() => {});
+        .catch(() => { });
     }
   }, [preselectedPromo]);
 
@@ -122,7 +115,10 @@ function BookingContent() {
   const nights = Math.max(1, Math.round(diffTime / (1000 * 60 * 60 * 24)) || 1);
 
   const pricePerNight = selectedAcc?.pricePerNight || 1899;
-  const subtotal = pricePerNight * nights;
+  const adultCount = Math.max(1, parseInt(adults, 10) || 1);
+  const kidCount = parseInt(kids, 10) || 0;
+  const nightlySubtotal = pricePerNight * adultCount;
+  const subtotal = nightlySubtotal * nights;
 
   let discount = 0;
   if (appliedPromo) {
@@ -237,7 +233,7 @@ function BookingContent() {
               </span>
             </div>
             <div className="flex justify-between py-1 text-sm pt-2">
-              <span className="text-foreground font-bold">Total Payable:</span>
+              <span className="text-foreground font-bold">Estimated Package Quote:</span>
               <span className="font-extrabold text-green-700 dark:text-green-400 font-display">
                 ₹{bookingSuccess.total.toLocaleString()}
               </span>
@@ -246,7 +242,9 @@ function BookingContent() {
 
           <div className="space-y-3 pt-2">
             <a
-              href={`https://wa.me/919876543210?text=Hello,%20I%20just%20completed%20booking%20%23${bookingSuccess.bookingId}%20for%20${encodeURIComponent(selectedAcc?.name || 'Luxury Stay')}.`}
+              href={`https://wa.me/${contactInfo.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
+                `Hello The Offbeat Himalayas! 🌲\nI would like to confirm my reservation inquiry:\n• Stay: ${selectedAcc?.name || 'Luxury Stay'}\n• Guests: ${adults} Adults${parseInt(kids, 10) > 0 ? `, ${kids} Kids` : ''}\n• Dates: ${checkIn} to ${checkOut} (${nights} ${nights === 1 ? 'night' : 'nights'})\n• Estimated Package Quote: ₹${bookingSuccess.total.toLocaleString()}\n• Booking Ref: #${bookingSuccess.bookingId}\nPlease confirm final availability and package inclusions!`
+              )}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full bg-[#25D366] hover:bg-[#20BD5C] text-white font-bold py-3.5 px-6 rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-lg"
@@ -342,7 +340,7 @@ function BookingContent() {
                   >
                     {accommodations.map((acc) => (
                       <option key={acc.id} value={acc.id}>
-                        {acc.name} — ₹{acc.pricePerNight.toLocaleString()} / night (Max {acc.maxGuests} guests)
+                        {acc.name} — ₹{acc.pricePerNight.toLocaleString()} / person / night (Max {acc.maxGuests} guests)
                       </option>
                     ))}
                   </select>
@@ -389,16 +387,16 @@ function BookingContent() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4 mt-4">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-4 mt-4">
                   <div>
-                    <label className="block text-xs font-semibold text-muted-foreground uppercase mb-1">
+                    <label className="block text-[11px] sm:text-xs font-semibold text-muted-foreground uppercase mb-1">
                       Adults (Age 12+) *
                     </label>
                     <select
                       id="booking-adults"
                       value={adults}
                       onChange={(e) => setAdults(e.target.value)}
-                      className="w-full px-4 py-2.5 border border-border rounded-xl text-sm font-medium bg-background text-foreground focus:ring-2 focus:ring-green-600 focus:outline-none"
+                      className="w-full px-2.5 py-2 sm:px-4 sm:py-2.5 border border-border rounded-xl text-xs sm:text-sm font-medium bg-background text-foreground focus:ring-2 focus:ring-green-600 focus:outline-none"
                     >
                       {[1, 2, 3, 4, 5, 6, 8].map((n) => (
                         <option key={n} value={n}>
@@ -408,14 +406,14 @@ function BookingContent() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-muted-foreground uppercase mb-1">
+                    <label className="block text-[11px] sm:text-xs font-semibold text-muted-foreground uppercase mb-1">
                       Kids (Age 0-11)
                     </label>
                     <select
                       id="booking-kids"
                       value={kids}
                       onChange={(e) => setKids(e.target.value)}
-                      className="w-full px-4 py-2.5 border border-border rounded-xl text-sm font-medium bg-background text-foreground focus:ring-2 focus:ring-green-600 focus:outline-none"
+                      className="w-full px-2.5 py-2 sm:px-4 sm:py-2.5 border border-border rounded-xl text-xs sm:text-sm font-medium bg-background text-foreground focus:ring-2 focus:ring-green-600 focus:outline-none"
                     >
                       {[0, 1, 2, 3, 4].map((n) => (
                         <option key={n} value={n}>
@@ -490,9 +488,9 @@ function BookingContent() {
                 id="booking-submit-btn"
                 type="submit"
                 disabled={loading}
-                className="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-4 px-6 rounded-2xl text-xs uppercase tracking-widest transition shadow-xl disabled:opacity-50 flex items-center justify-center gap-2 hover:scale-[1.01]"
+                className="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-3.5 sm:py-4 px-4 sm:px-6 rounded-2xl text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest transition shadow-xl disabled:opacity-50 flex items-center justify-center gap-2 hover:scale-[1.01] min-h-[48px] cursor-pointer"
               >
-                {loading ? 'Processing Reservation...' : `Confirm Reservation • ₹${total.toLocaleString()}`}
+                {loading ? 'Processing Reservation...' : `Get Estimated Quote & Reserve • ₹${total.toLocaleString()}`}
               </button>
             </form>
           </div>
@@ -501,9 +499,14 @@ function BookingContent() {
           <div className="space-y-6 animate-slide-up">
             {/* Fare Summary Card */}
             <div className="bg-card rounded-3xl p-6 shadow-xl border border-border/80 space-y-6">
-              <h3 className="text-xl font-display font-bold text-foreground border-b border-border/60 pb-3">
-                Fare Summary
-              </h3>
+              <div className="flex items-center justify-between border-b border-border/60 pb-3">
+                <h3 className="text-xl font-display font-bold text-foreground">
+                  Fare Summary
+                </h3>
+                <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300">
+                  Instant Estimate
+                </span>
+              </div>
 
               {/* Stay Summary */}
               <div className="space-y-3 text-xs">
@@ -517,9 +520,25 @@ function BookingContent() {
                 </div>
 
                 <div className="flex justify-between text-muted-foreground">
-                  <span>Rate per night</span>
-                  <span className="font-semibold text-foreground">₹{pricePerNight.toLocaleString()}</span>
+                  <span>Package Rate</span>
+                  <span className="font-semibold text-foreground">
+                    ₹{pricePerNight.toLocaleString()} / person / night
+                  </span>
                 </div>
+                <div className="flex justify-between text-muted-foreground">
+                  <span>Group</span>
+                  <span className="font-semibold text-foreground">
+                    {adultCount} Adult{adultCount > 1 ? 's' : ''} (₹{nightlySubtotal.toLocaleString()} / night)
+                  </span>
+                </div>
+                {kidCount > 0 && (
+                  <div className="flex justify-between text-muted-foreground">
+                    <span>Children</span>
+                    <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                      {kidCount} {kidCount === 1 ? 'Child' : 'Children'} (Complimentary / WhatsApp)
+                    </span>
+                  </div>
+                )}
                 <div className="flex justify-between text-muted-foreground">
                   <span>Duration</span>
                   <span className="font-semibold text-foreground">
@@ -527,7 +546,7 @@ function BookingContent() {
                   </span>
                 </div>
                 <div className="flex justify-between text-muted-foreground">
-                  <span>Subtotal</span>
+                  <span>Estimated Subtotal</span>
                   <span className="font-semibold text-foreground">₹{subtotal.toLocaleString()}</span>
                 </div>
 
@@ -551,14 +570,14 @@ function BookingContent() {
                     value={promoCode}
                     onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
                     placeholder="e.g. HIMALAYA20"
-                    className="flex-1 px-3 py-2 border border-border bg-background rounded-xl text-xs font-mono font-bold uppercase focus:ring-2 focus:ring-green-600 focus:outline-none"
+                    className="min-w-0 flex-1 px-3 py-2 border border-border bg-background rounded-xl text-xs font-mono font-bold uppercase focus:ring-2 focus:ring-green-600 focus:outline-none"
                   />
                   <button
                     id="booking-promo-apply-btn"
                     type="button"
                     onClick={handleApplyPromo}
                     disabled={validatingPromo}
-                    className="px-4 py-2 bg-green-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-green-800 transition disabled:opacity-50"
+                    className="px-4 py-2 bg-green-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-green-800 transition disabled:opacity-50 min-h-[38px] shrink-0 cursor-pointer"
                   >
                     {validatingPromo ? '...' : 'Apply'}
                   </button>
@@ -582,7 +601,7 @@ function BookingContent() {
               <div className="pt-4 border-t border-border flex justify-between items-baseline">
                 <div>
                   <span className="text-muted-foreground block text-[10px] uppercase font-bold tracking-wider">
-                    Total Amount
+                    Estimated Total
                   </span>
                   <span className="text-[11px] text-muted-foreground">
                     Taxes & organic breakfast included
@@ -591,6 +610,17 @@ function BookingContent() {
                 <div className="text-2xl font-display font-black text-green-700 dark:text-green-400">
                   ₹{total.toLocaleString()}
                 </div>
+              </div>
+
+              {/* Helpful WhatsApp Estimate Notice */}
+              <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 text-xs space-y-1">
+                <p className="font-bold flex items-center gap-1.5 text-[11px] uppercase tracking-wider">
+                  <span>📌</span>
+                  <span>Instant Package Estimate</span>
+                </p>
+                <p className="text-[11px] text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
+                  Custom itineraries, activity add-ons, and final group discounts will be confirmed directly on WhatsApp with our resort concierge.
+                </p>
               </div>
             </div>
 

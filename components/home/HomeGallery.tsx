@@ -116,7 +116,7 @@ export default function HomeGallery() {
           {/* Desktop Side Arrows */}
           <button
             onClick={handlePrev}
-            className="hidden lg:flex absolute -left-5 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 shadow-xl border border-gray-200 dark:border-gray-700 hover:bg-green-700 hover:text-white transition-all duration-300 hover:scale-110"
+            className="hidden lg:flex absolute -left-4 xl:-left-6 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 shadow-xl border border-gray-200 dark:border-gray-700 hover:bg-green-700 hover:text-white transition-all duration-300 hover:scale-110 min-w-[44px] min-h-[44px] items-center justify-center cursor-pointer"
             aria-label="Previous gallery image"
           >
             <ChevronLeft size={22} />
@@ -124,13 +124,13 @@ export default function HomeGallery() {
 
           <button
             onClick={handleNext}
-            className="hidden lg:flex absolute -right-5 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 shadow-xl border border-gray-200 dark:border-gray-700 hover:bg-green-700 hover:text-white transition-all duration-300 hover:scale-110"
+            className="hidden lg:flex absolute -right-4 xl:-right-6 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 shadow-xl border border-gray-200 dark:border-gray-700 hover:bg-green-700 hover:text-white transition-all duration-300 hover:scale-110 min-w-[44px] min-h-[44px] items-center justify-center cursor-pointer"
             aria-label="Next gallery image"
           >
             <ChevronRight size={22} />
           </button>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
             {[0, 1, 2].map((offset) => {
               const item = images[(startIndex + offset) % total] || images[0];
               if (!item) return null;
@@ -172,9 +172,8 @@ export default function HomeGallery() {
                 <button
                   key={idx}
                   onClick={() => setStartIndex(idx)}
-                  className={`h-2.5 rounded-full transition-all duration-300 ${
-                    startIndex === idx ? 'bg-green-700 dark:bg-green-500 w-6' : 'bg-gray-300 dark:bg-gray-700 w-2.5'
-                  }`}
+                  className={`h-2.5 rounded-full transition-all duration-300 ${startIndex === idx ? 'bg-green-700 dark:bg-green-500 w-6' : 'bg-gray-300 dark:bg-gray-700 w-2.5'
+                    }`}
                   aria-label={`Go to slide ${idx + 1}`}
                 />
               ))}

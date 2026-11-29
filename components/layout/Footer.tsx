@@ -21,7 +21,7 @@ export default function Footer() {
   return (
     <footer className="bg-gray-900 text-white">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 py-12 md:py-16">
           {/* Brand info */}
           <div className="space-y-4">
             <h3 className="text-2xl font-display font-semibold text-white">
@@ -30,10 +30,10 @@ export default function Footer() {
             <p className="text-gray-400 text-sm max-w-xs leading-relaxed">
               {siteInfo.description}
             </p>
-            <div className="flex space-x-4 pt-4">
+            <div className="flex space-x-3 pt-2">
               <a
                 href="#"
-                className="text-gray-400 hover:text-white transition-all duration-300 hover:scale-125"
+                className="w-10 h-10 rounded-full bg-gray-800 text-gray-400 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110 hover:bg-gray-700"
                 aria-label="Instagram"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -42,7 +42,7 @@ export default function Footer() {
               </a>
               <a
                 href="#"
-                className="text-gray-400 hover:text-white transition-all duration-300 hover:scale-125"
+                className="w-10 h-10 rounded-full bg-gray-800 text-gray-400 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110 hover:bg-gray-700"
                 aria-label="Facebook"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -51,7 +51,7 @@ export default function Footer() {
               </a>
               <a
                 href="#"
-                className="text-gray-400 hover:text-white transition-all duration-300 hover:scale-125"
+                className="w-10 h-10 rounded-full bg-gray-800 text-gray-400 hover:text-white flex items-center justify-center transition-all duration-300 hover:scale-110 hover:bg-gray-700"
                 aria-label="Twitter"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">

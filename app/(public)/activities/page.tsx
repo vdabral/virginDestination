@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import {
   Filter,
@@ -21,7 +21,6 @@ export default function ActivitiesPage() {
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('all');
   const [activeFilter, setActiveFilter] = useState<boolean>(true);
   const [activitiesList, setActivitiesList] = useState<any[]>(allActivities);
-  const [filteredActivities, setFilteredActivities] = useState<any[]>(allActivities);
 
   const categories = [
     { id: 'all', label: 'All Activities' },
@@ -61,7 +60,6 @@ export default function ActivitiesPage() {
             category: act.slug.includes('water') || act.slug.includes('raft') ? 'water' : 'nature',
           }));
           setActivitiesList(mapped);
-          setFilteredActivities(mapped);
         }
       } catch (e) {
         console.error('Failed to load activities from API', e);
@@ -70,7 +68,7 @@ export default function ActivitiesPage() {
     loadActivities();
   }, []);
 
-  useEffect(() => {
+  const filteredActivities = useMemo(() => {
     let filtered = [...activitiesList];
     if (selectedCategory !== 'all') {
       filtered = filtered.filter((activity) => activity.category === selectedCategory);
@@ -78,7 +76,7 @@ export default function ActivitiesPage() {
     if (selectedDifficulty !== 'all') {
       filtered = filtered.filter((activity) => activity.difficulty === selectedDifficulty);
     }
-    setFilteredActivities(filtered);
+    return filtered;
   }, [selectedCategory, selectedDifficulty, activitiesList]);
 
   const scrollToActivities = () => {
@@ -113,7 +111,7 @@ export default function ActivitiesPage() {
             Adventure Awaits
           </h1>
           <p className="text-lg md:text-xl max-w-2xl mx-auto text-white/90 animate-slide-up font-light leading-relaxed mb-8">
-            Discover thrilling experiences at Virgin Destination, from serene nature walks to
+            Discover thrilling experiences at The Offbeat Himalayas, from serene nature walks to
             adrenaline-pumping expeditions.
           </p>
           <button

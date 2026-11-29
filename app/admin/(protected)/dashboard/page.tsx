@@ -33,7 +33,7 @@ export default async function DashboardPage() {
             Control Center
           </span>
           <h1 className="text-3xl font-extrabold tracking-tight">
-            Virgin Destination Management
+            The Offbeat Himalayas Management
           </h1>
           <p className="mt-2 text-sm text-blue-100 leading-relaxed">
             Manage your accommodations inventory, activities, gallery showcase, customer bookings,

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { contactInfo } from '@/lib/northernHimalayas';
 import {
   ArrowRight,
   Clock,
@@ -155,11 +156,11 @@ export default function DiscountOffers() {
               inclusions: Array.isArray(p.inclusions) && p.inclusions.length > 0
                 ? p.inclusions
                 : [
-                    'Full Adventure Inclusions',
-                    'Complimentary Meals as scheduled',
-                    'Guided Activity Excursions',
-                    'Dedicated Resort Concierge Support',
-                  ],
+                  'Full Adventure Inclusions',
+                  'Complimentary Meals as scheduled',
+                  'Guided Activity Excursions',
+                  'Dedicated Resort Concierge Support',
+                ],
             };
           });
           setPackages(mapped);
@@ -199,6 +200,12 @@ export default function DiscountOffers() {
     setBookingSuccess(false);
   };
 
+  const packageUnitPrice = selectedPackage
+    ? parseFloat(selectedPackage.priceTo.replace(/[^0-9.]/g, '')) || 0
+    : 0;
+  const guestCount = parseInt(formData.guests, 10) || 1;
+  const packageEstimatedTotal = packageUnitPrice * guestCount;
+
   const handleBookingSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedPackage) return;
@@ -212,12 +219,13 @@ export default function DiscountOffers() {
           customerName: formData.name,
           phone: formData.phone,
           email: formData.email,
+          checkIn: formData.date,
           visitDate: formData.date,
-          guestsAdults: parseInt(formData.guests, 10) || 2,
+          guestsAdults: guestCount,
           guestsKids: 0,
           notes: `Package: ${selectedPackage.title} (${selectedPackage.discountBadge}) - ${formData.notes || 'No extra notes'}`,
           promoCode: selectedPackage.title,
-          total: parseFloat(selectedPackage.priceTo.replace(/[^0-9.]/g, '')) || 0,
+          total: packageEstimatedTotal,
         }),
       });
 
@@ -236,10 +244,11 @@ export default function DiscountOffers() {
     }
   };
 
+  const whatsappNumber = contactInfo.whatsapp.replace(/\D/g, '');
   const whatsappMessage = selectedPackage
     ? encodeURIComponent(
-        `Hello Virgin Destination Resort! I am interested in booking the "${selectedPackage.title}" package (${selectedPackage.priceTo}/person, ${selectedPackage.discountBadge}). Please share availability and reservation details.`
-      )
+      `Hello The Offbeat Himalayas! 🌲\nI am interested in booking the "${selectedPackage.title}" package (${selectedPackage.priceTo}/person, ${selectedPackage.discountBadge}).\n• Guests: ${guestCount} ${guestCount > 1 ? 'Persons' : 'Person'}\n• Preferred Date: ${formData.date || 'To be decided'}\n• Estimated Total: ₹${packageEstimatedTotal.toLocaleString()}\nPlease share availability, itinerary, and booking vouchers!`
+    )
     : '';
 
   return (
@@ -260,7 +269,7 @@ export default function DiscountOffers() {
         </div>
 
         {/* Grid of Offers */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
           {packages.map((offer) => (
             <div
               key={offer.id}
@@ -335,9 +344,9 @@ export default function DiscountOffers() {
                     e.stopPropagation();
                     handleOpenModal(offer);
                   }}
-                  className="w-full text-center py-2.5 bg-green-700 hover:bg-green-800 text-white font-semibold text-xs rounded-lg transition shadow-sm flex items-center justify-center gap-1 group-hover:gap-2 cursor-pointer"
+                  className="w-full text-center py-2.5 bg-green-700 hover:bg-green-800 text-white font-semibold text-xs rounded-lg transition shadow-sm flex items-center justify-center gap-1.5 group-hover:gap-2 cursor-pointer min-h-[40px]"
                 >
-                  <span>Book Package (Open Modal)</span>
+                  <span>Book Package</span>
                   <ArrowRight size={14} />
                 </button>
               </div>
@@ -348,9 +357,9 @@ export default function DiscountOffers() {
 
       {/* Package Modal */}
       {selectedPackage && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/75 backdrop-blur-sm animate-fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto bg-black/75 backdrop-blur-sm animate-fade-in">
           <div
-            className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 my-8 transition-all animate-scale-up"
+            className="relative w-full max-w-2xl bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden border border-gray-100 my-4 sm:my-8 transition-all animate-scale-up"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header Image */}
@@ -361,7 +370,7 @@ export default function DiscountOffers() {
               const currentBannerImage = modalImages[activeModalImageIndex] || selectedPackage.image;
 
               return (
-                <div className="relative h-60 sm:h-72 w-full bg-gray-900 overflow-hidden">
+                <div className="relative h-52 sm:h-64 md:h-72 w-full bg-gray-900 overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={currentBannerImage}
@@ -377,23 +386,23 @@ export default function DiscountOffers() {
                       setSelectedPackage(null);
                       setBookingSuccess(false);
                     }}
-                    className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center transition border border-white/20 cursor-pointer"
+                    className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center transition border border-white/20 cursor-pointer"
                     aria-label="Close modal"
                   >
-                    <X size={18} />
+                    <X size={16} className="sm:w-[18px] sm:h-[18px]" />
                   </button>
 
                   {/* Badges on Header */}
-                  <div className="absolute top-4 left-4 flex items-center gap-2 z-10">
+                  <div className="absolute top-3 left-3 sm:top-4 sm:left-4 flex items-center gap-1.5 sm:gap-2 z-10 flex-wrap">
                     <span
-                      className={`px-3 py-1 ${selectedPackage.backgroundColor || 'bg-gradient-to-br from-green-500 to-emerald-600'} text-white font-bold text-xs rounded-full shadow-md flex items-center gap-1`}
+                      className={`px-2.5 py-0.5 sm:px-3 sm:py-1 ${selectedPackage.backgroundColor || 'bg-gradient-to-br from-green-500 to-emerald-600'} text-white font-bold text-[10px] sm:text-xs rounded-full shadow-md flex items-center gap-1`}
                     >
-                      <Tag size={12} />
+                      <Tag size={11} />
                       {selectedPackage.discountBadge}
                     </span>
                     {selectedPackage.expiresIn && (
-                      <span className="bg-black/60 backdrop-blur-xs text-yellow-300 px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1">
-                        <Clock size={12} />
+                      <span className="bg-black/60 backdrop-blur-xs text-yellow-300 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold flex items-center gap-1">
+                        <Clock size={11} />
                         {selectedPackage.expiresIn}
                       </span>
                     )}
@@ -401,7 +410,7 @@ export default function DiscountOffers() {
 
                   {/* Multi-Image Thumbnails Selector Overlay */}
                   {modalImages.length > 1 && (
-                    <div className="absolute top-16 right-4 z-10 flex flex-col gap-1.5 max-h-44 overflow-y-auto p-1.5 bg-black/50 backdrop-blur-md rounded-xl border border-white/20 shadow-lg">
+                    <div className="absolute top-14 right-3 sm:top-16 sm:right-4 z-10 flex flex-col gap-1.5 max-h-36 sm:max-h-44 overflow-y-auto p-1.5 bg-black/50 backdrop-blur-md rounded-xl border border-white/20 shadow-lg">
                       {modalImages.map((imgUrl, i) => (
                         <button
                           key={i}
@@ -410,11 +419,10 @@ export default function DiscountOffers() {
                             e.stopPropagation();
                             setActiveModalImageIndex(i);
                           }}
-                          className={`w-10 h-8 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
-                            i === activeModalImageIndex
+                          className={`w-9 h-7 sm:w-10 sm:h-8 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${i === activeModalImageIndex
                               ? 'border-green-400 scale-105 shadow-md'
                               : 'border-white/40 opacity-70 hover:opacity-100'
-                          }`}
+                            }`}
                           title={`View photo ${i + 1}`}
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -425,31 +433,31 @@ export default function DiscountOffers() {
                   )}
 
                   {/* Title & Pricing in Banner */}
-                  <div className="absolute bottom-4 left-6 right-6 text-white flex flex-col sm:flex-row sm:items-end justify-between gap-2 z-10">
+                  <div className="absolute bottom-3 left-4 right-4 sm:bottom-4 sm:left-6 sm:right-6 text-white flex flex-col sm:flex-row sm:items-end justify-between gap-1.5 sm:gap-2 z-10">
                     <div>
-                      <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-white">
+                      <h3 className="text-xl sm:text-2xl md:text-3xl font-display font-extrabold text-white">
                         {selectedPackage.title}
                       </h3>
                       <div className="text-green-300 text-xs font-semibold flex items-center gap-1 mt-0.5">
                         <Sparkles size={13} />
                         <span>{selectedPackage.savingsText}</span>
                         {modalImages.length > 1 && (
-                          <span className="text-gray-300 text-[11px] font-normal ml-2 bg-black/40 px-2 py-0.5 rounded-full">
+                          <span className="text-gray-300 text-[10px] sm:text-[11px] font-normal ml-2 bg-black/40 px-2 py-0.5 rounded-full">
                             Photo {activeModalImageIndex + 1} of {modalImages.length}
                           </span>
                         )}
                       </div>
                     </div>
-                    <div className="text-left sm:text-right bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 shrink-0">
+                    <div className="text-left sm:text-right bg-black/40 backdrop-blur-md px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl border border-white/10 shrink-0">
                       {selectedPackage.priceFrom && (
                         <span className="text-xs text-gray-300 line-through mr-1.5 block sm:inline">
                           {selectedPackage.priceFrom}
                         </span>
                       )}
-                      <span className="text-2xl font-black text-green-400">
+                      <span className="text-xl sm:text-2xl font-black text-green-400">
                         {selectedPackage.priceTo}
                       </span>
-                      <span className="text-xs text-gray-300 ml-1">/ person</span>
+                      <span className="text-[11px] text-gray-300 ml-1">/ person</span>
                     </div>
                   </div>
                 </div>
@@ -457,7 +465,7 @@ export default function DiscountOffers() {
             })()}
 
             {/* Modal Body */}
-            <div className="p-6 sm:p-8 space-y-6 max-h-[60vh] overflow-y-auto">
+            <div className="p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6 max-h-[60vh] overflow-y-auto">
               {/* Description */}
               <div>
                 <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
@@ -504,7 +512,7 @@ export default function DiscountOffers() {
                     </p>
                     <div className="pt-2 flex flex-col sm:flex-row gap-2 justify-center">
                       <a
-                        href={`https://wa.me/919999999999?text=${whatsappMessage}`}
+                        href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-2 py-2 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold shadow-sm transition"
@@ -651,6 +659,23 @@ export default function DiscountOffers() {
                         </div>
                       </div>
 
+                      {/* Package Quote Estimate Display */}
+                      <div className="bg-green-50/70 border border-green-200/80 rounded-xl p-3 flex items-center justify-between text-xs">
+                        <div>
+                          <span className="font-bold text-gray-900 block">
+                            Estimated Package Total
+                          </span>
+                          <span className="text-[11px] text-gray-500">
+                            {selectedPackage.priceTo} × {guestCount} {guestCount > 1 ? 'Persons' : 'Person'}
+                          </span>
+                        </div>
+                        <div className="text-right">
+                          <span className="text-base font-extrabold text-green-700">
+                            ₹{packageEstimatedTotal.toLocaleString()}
+                          </span>
+                        </div>
+                      </div>
+
                       <div className="pt-2 flex flex-col sm:flex-row gap-3 items-center">
                         <button
                           type="submit"
@@ -661,12 +686,12 @@ export default function DiscountOffers() {
                           <span>
                             {isSubmitting
                               ? 'Submitting...'
-                              : `Confirm Package Booking (${selectedPackage.priceTo})`}
+                              : `Reserve Package • ₹${packageEstimatedTotal.toLocaleString()}`}
                           </span>
                         </button>
 
                         <a
-                          href={`https://wa.me/919999999999?text=${whatsappMessage}`}
+                          href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="w-full sm:w-auto py-3 px-4 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 transition"

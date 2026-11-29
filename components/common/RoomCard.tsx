@@ -45,19 +45,19 @@ export default function RoomCard({
           alt={title}
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
         />
-        <div className="absolute top-4 right-4 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm px-3.5 py-1.5 rounded-full font-bold text-green-700 dark:text-green-400 shadow-md text-sm">
+        <div className="absolute top-3 right-3 sm:top-4 sm:right-4 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full font-bold text-green-700 dark:text-green-400 shadow-md text-xs sm:text-sm">
           ₹{price.toLocaleString()}{' '}
-          <span className="text-[11px] font-normal text-muted-foreground">/ night</span>
+          <span className="text-[10px] sm:text-[11px] font-normal text-muted-foreground">/ person / night</span>
         </div>
       </div>
 
-      <div className="p-6 flex-1 flex flex-col justify-between">
+      <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between">
         <div>
-          <div className="flex justify-between items-start mb-3 gap-2">
-            <h3 className="text-xl font-display font-semibold group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-3 gap-1.5 sm:gap-2">
+            <h3 className="text-lg sm:text-xl font-display font-semibold group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">
               {title}
             </h3>
-            <div className="flex items-center text-muted-foreground text-xs whitespace-nowrap bg-muted px-2.5 py-1 rounded-full">
+            <div className="flex items-center text-muted-foreground text-xs whitespace-nowrap bg-muted px-2.5 py-1 rounded-full shrink-0 self-start">
               <Users size={14} className="mr-1 text-green-600" />
               <span>Up to {capacity} guests</span>
             </div>

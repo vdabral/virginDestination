@@ -153,7 +153,7 @@ const NAV_ITEMS = [
   },
 ];
 
-export default function AdminSidebarNav() {
+export default function AdminSidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
 
   return (
@@ -164,11 +164,11 @@ export default function AdminSidebarNav() {
           <Link
             key={item.href}
             href={item.href}
-            className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-xs transition-all ${
-              isActive
+            onClick={() => onNavigate?.()}
+            className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-xs transition-all min-h-[40px] ${isActive
                 ? "bg-blue-600 text-white shadow-sm shadow-blue-500/30 font-semibold"
                 : "text-gray-700 hover:text-gray-950 hover:bg-gray-100/80"
-            }`}
+              }`}
           >
             <div className="flex items-center gap-3">
               <span className={isActive ? "text-white" : "text-gray-500"}>{item.icon}</span>

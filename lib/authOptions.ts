@@ -16,7 +16,7 @@ export const authOptions: NextAuthOptions = {
     CredentialsProvider({
       name: "Credentials",
       credentials: {
-        email: { label: "Email", type: "email", placeholder: "admin@virgindestination.com" },
+        email: { label: "Email", type: "email", placeholder: "admin@theoffbeathimalayas.com" },
         password: { label: "Password", type: "password" }
       },
       async authorize(credentials) {

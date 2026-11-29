@@ -23,11 +23,11 @@ export default function Header() {
         {/* Brand */}
         <Link href="/" className="flex items-center gap-3 group">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center font-serif text-white font-bold text-xl shadow-lg shadow-amber-600/30 group-hover:scale-105 transition-transform">
-            VD
+            OH
           </div>
           <div>
             <span className="font-serif font-bold text-lg text-white tracking-wider block leading-tight">
-              VIRGIN DESTINATION
+              THE OFFBEAT HIMALAYAS
             </span>
             <span className="text-[10px] uppercase tracking-widest text-amber-400/90 font-medium block">
               Himalayan Wilderness Retreat

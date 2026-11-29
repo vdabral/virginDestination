@@ -528,7 +528,7 @@ export default function PackagesManager({
 
                 <div>
                   <label className="block text-xs font-semibold text-gray-700 mb-1">
-                    Offer / Discounted Price *
+                    Offer / Discounted Price * <span className="font-normal text-gray-500">(Per person package rate)</span>
                   </label>
                   <input
                     type="text"

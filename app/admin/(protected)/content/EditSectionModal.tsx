@@ -328,7 +328,7 @@ function EditSectionModalContent({
                       required
                       value={heading}
                       onChange={(e) => setHeading(e.target.value)}
-                      placeholder="Welcome to Virgin Destination"
+                      placeholder="Welcome to The Offbeat Himalayas"
                       className="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-base font-bold text-gray-950 placeholder:text-gray-400 bg-white shadow-xs focus:ring-4 focus:ring-blue-100 focus:border-blue-600 focus:outline-none"
                     />
                   </div>

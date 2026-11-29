@@ -35,7 +35,7 @@ export default function HeroSection({ content, images, ctaButtons }: HeroSection
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={bgImage}
-          alt={images?.[0]?.alt || 'Virgin Destination Hero Vista'}
+          alt={images?.[0]?.alt || 'The Offbeat Himalayas Hero Vista'}
           className="w-full h-full object-cover scale-102 filter brightness-[0.75] contrast-[1.05]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/40 to-stone-950/60" />

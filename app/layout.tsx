@@ -13,8 +13,8 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Virgin Destination - Luxury Eco Resort & Sanctuary",
-  description: "Experience luxury eco-friendly accommodations at Virgin Destination in the heart of the mountains.",
+  title: "The Offbeat Himalayas - Luxury Eco Resort & Sanctuary",
+  description: "Experience luxury eco-friendly accommodations at The Offbeat Himalayas in the heart of the mountains.",
 };
 
 export default function RootLayout({

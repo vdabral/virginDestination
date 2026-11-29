@@ -9,10 +9,10 @@ async function main() {
   // 1. Admin User
   const hashedPassword = await bcrypt.hash('admin123', 10)
   const admin = await prisma.user.upsert({
-    where: { email: 'admin@virgindestination.com' },
+    where: { email: 'admin@theoffbeathimalayas.com' },
     update: {},
     create: {
-      email: 'admin@virgindestination.com',
+      email: 'admin@theoffbeathimalayas.com',
       name: 'Super Admin',
       password: hashedPassword,
     },
@@ -45,14 +45,14 @@ async function main() {
         order: 1,
         isEnabled: true,
         content: {
-          heading: 'Welcome to Virgin Destination',
+          heading: 'Welcome to The Offbeat Himalayas',
           subheading: 'Experience raw untouched nature in the Himalayan foothills.',
           priceBanner: '₹1499 / day',
         },
         images: [
           {
             url: 'https://images.unsplash.com/photo-1542314831-c6a4d14effd5?auto=format&fit=crop&q=80',
-            alt: 'Virgin Destination Vista',
+            alt: 'The Offbeat Himalayas Vista',
           },
         ],
         ctaButtons: [
@@ -222,15 +222,15 @@ async function main() {
     update: {},
     create: {
       id: 1,
-      brandName: 'Virgin Destination',
+      brandName: 'The Offbeat Himalayas',
       tagline: 'Experience nature like never before',
       logoUrl: null,
       primaryPhone: '+91 98765 43210',
       secondaryPhone: '+91 98765 43211',
       whatsappNumber: '919876543210',
-      whatsappDefaultMessage: 'Hello, I want to inquire about booking at Virgin Destination.',
+      whatsappDefaultMessage: 'Hello, I want to inquire about booking at The Offbeat Himalayas.',
       address: 'Near Himalayan Foothills, Uttarakhand, India',
-      email: 'info@virgindestination.com',
+      email: 'info@theoffbeathimalayas.com',
       theme: { primaryColor: '#2563eb', accentColor: '#10b981' },
       socialLinks: [
         { platform: 'instagram', url: 'https://instagram.com' },

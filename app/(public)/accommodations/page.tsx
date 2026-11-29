@@ -11,7 +11,6 @@ import {
   MapPin,
   Star,
   Quote,
-  ArrowRight,
   Shield,
   Clock,
   Heart,
@@ -73,7 +72,7 @@ export default function AccommodationsPage() {
               typeof imgs[0] === 'string'
                 ? imgs[0]
                 : imgs[0]?.url ||
-                  'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80';
+                'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80';
             const rawAmenities = Array.isArray(acc.amenities) ? acc.amenities : [];
             const amenitiesList: Amenity[] = [
               { icon: <Wifi size={14} />, label: 'Free WiFi' },
@@ -173,7 +172,7 @@ export default function AccommodationsPage() {
           </h1>
           <p className="text-lg md:text-xl max-w-2xl animate-slide-up text-white/90 font-light leading-relaxed mb-8">
             Discover a retreat designed for the soul, where sustainable luxury meets the pristine
-            beauty of Virgin Destination.
+            beauty of The Offbeat Himalayas.
           </p>
           <button
             onClick={scrollToRooms}
@@ -267,7 +266,7 @@ export default function AccommodationsPage() {
 
           {/* Filter Tabs */}
           <div className="flex justify-center mb-10">
-            <div className="bg-background p-1.5 shadow-md rounded-full border border-border flex flex-wrap justify-center gap-1">
+            <div className="bg-background p-1.5 shadow-md rounded-2xl sm:rounded-full border border-border flex flex-wrap justify-center gap-1.5">
               {[
                 { id: 'all', label: 'All Stays' },
                 { id: 'budget', label: 'Budget Friendly' },
@@ -278,7 +277,7 @@ export default function AccommodationsPage() {
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
                   className={cn(
-                    'rounded-full px-6 py-2 text-sm font-medium transition-all duration-200',
+                    'rounded-full px-4 py-2 sm:px-6 sm:py-2 text-xs sm:text-sm font-medium transition-all duration-200 min-h-[40px] cursor-pointer',
                     activeTab === tab.id
                       ? 'bg-green-700 text-white shadow-sm'
                       : 'text-muted-foreground hover:text-foreground'
@@ -425,7 +424,7 @@ export default function AccommodationsPage() {
                   ))}
                 </div>
                 <Quote className="text-white/20 mb-4 h-8 w-8" />
-                <p className="text-white/80 mb-6 italic leading-relaxed">"{review.text}"</p>
+                <p className="text-white/80 mb-6 italic leading-relaxed">&ldquo;{review.text}&rdquo;</p>
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-green-600 to-blue-500 flex items-center justify-center font-bold text-white">
                     {review.name.charAt(0)}

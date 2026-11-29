@@ -30,7 +30,7 @@ export default function Testimonials() {
           Guest Experiences
         </h2>
         <p className="text-gray-600 max-w-2xl mx-auto text-sm md:text-base">
-          Don't just take our word for it. Here's what our guests have to say about their stay.
+          Don&apos;t just take our word for it. Here&apos;s what our guests have to say about their stay.
         </p>
       </div>
 
@@ -46,7 +46,7 @@ export default function Testimonials() {
                 <img
                   src={testimonial.image}
                   alt={testimonial.name}
-                  className="w-13 h-13 rounded-full mr-4 object-cover group-hover:scale-105 transition-transform duration-300 shadow-sm"
+                  className="w-12 h-12 rounded-full mr-4 object-cover group-hover:scale-105 transition-transform duration-300 shadow-sm"
                 />
                 <div>
                   <h4 className="font-semibold text-base text-gray-900">{testimonial.name}</h4>
@@ -54,7 +54,7 @@ export default function Testimonials() {
                 </div>
               </div>
               <p className="text-gray-700 text-sm italic leading-relaxed">
-                "{testimonial.quote}"
+                &ldquo;{testimonial.quote}&rdquo;
               </p>
             </div>
 

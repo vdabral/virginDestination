@@ -132,18 +132,27 @@ export default function GalleryPage() {
     selectedCategory === 'all'
       ? galleryImages
       : galleryImages.filter((img) =>
-          img.category.toLowerCase().includes(selectedCategory.toLowerCase()) ||
-          selectedCategory.toLowerCase().includes(img.category.toLowerCase())
-        );
+        img.category.toLowerCase().includes(selectedCategory.toLowerCase()) ||
+        selectedCategory.toLowerCase().includes(img.category.toLowerCase())
+      );
+
+  React.useEffect(() => {
+    if (selectedImage) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'auto';
+    }
+    return () => {
+      document.body.style.overflow = 'auto';
+    };
+  }, [selectedImage]);
 
   const openModal = (src: string) => {
     setSelectedImage(src);
-    document.body.style.overflow = 'hidden';
   };
 
   const closeModal = () => {
     setSelectedImage(null);
-    document.body.style.overflow = 'auto';
   };
 
   const getCurrentIndex = () => {
@@ -188,7 +197,7 @@ export default function GalleryPage() {
             Our Gallery
           </h1>
           <p className="text-lg md:text-xl max-w-2xl mx-auto text-white/90 animate-slide-up font-light leading-relaxed">
-            Immerse yourself in the breathtaking beauty of Virgin Destination through our lens.
+            Immerse yourself in the breathtaking beauty of The Offbeat Himalayas through our lens.
           </p>
         </div>
 
@@ -274,76 +283,86 @@ export default function GalleryPage() {
       {/* Lightbox Modal */}
       {selectedImage && (
         <div
-          className="fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-4 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-3 sm:p-4 backdrop-blur-md animate-in fade-in duration-200"
           onClick={closeModal}
         >
           <div
-            className="relative w-full max-w-6xl h-full flex flex-col items-center justify-center"
+            className="relative w-full max-w-6xl h-full flex flex-col items-center justify-between py-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <button
-              onClick={closeModal}
-              className="absolute top-4 right-4 text-white/80 hover:text-white p-2.5 rounded-full hover:bg-white/10 transition-all z-50"
-              aria-label="Close lightbox"
-            >
-              <X size={28} />
-            </button>
+            {/* Top Bar with Counter and Close Button */}
+            <div className="w-full flex items-center justify-between px-2 sm:px-4 z-50">
+              <span className="text-white/80 font-mono text-xs sm:text-sm">
+                {getCurrentIndex() + 1} / {filteredImages.length}
+              </span>
+              <button
+                onClick={closeModal}
+                className="text-white/80 hover:text-white p-2 sm:p-2.5 rounded-full hover:bg-white/10 transition-all min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
+                aria-label="Close lightbox"
+              >
+                <X size={26} />
+              </button>
+            </div>
 
-            <div className="flex items-center justify-between w-full h-full gap-4">
+            {/* Main Image Stage */}
+            <div className="flex items-center justify-between w-full flex-1 gap-2 sm:gap-4 overflow-hidden my-2">
               <button
                 onClick={() => navigateImage('prev')}
-                className="hidden md:flex bg-white/10 text-white p-4 rounded-full hover:bg-white/20 transition-all backdrop-blur-md border border-white/15 hover:scale-110"
+                className="hidden md:flex bg-white/10 text-white p-3.5 rounded-full hover:bg-white/20 transition-all backdrop-blur-md border border-white/15 hover:scale-110 min-w-[48px] min-h-[48px] items-center justify-center cursor-pointer shrink-0"
                 aria-label="Previous image"
               >
-                <ArrowLeft size={24} />
+                <ArrowLeft size={22} />
               </button>
 
-              <div className="relative flex-grow h-full flex items-center justify-center overflow-hidden py-8">
+              <div className="relative flex-1 h-full flex items-center justify-center overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={selectedImage}
                   alt="Gallery preview"
-                  className="max-h-full max-w-full object-contain rounded-xl shadow-2xl animate-in zoom-in-95 duration-200"
+                  className="max-h-[60vh] sm:max-h-[70vh] md:max-h-[78vh] max-w-full object-contain rounded-xl shadow-2xl animate-in zoom-in-95 duration-200"
                 />
-                <div className="absolute bottom-4 left-0 right-0 p-4 text-center bg-gradient-to-t from-black/80 via-black/40 to-transparent rounded-b-xl">
-                  <h3 className="text-xl font-display font-bold text-white mb-1">
-                    {filteredImages[getCurrentIndex()]?.alt}
-                  </h3>
-                  <p className="text-white/80 text-xs max-w-xl mx-auto">
-                    {filteredImages[getCurrentIndex()]?.description}
-                  </p>
-                </div>
               </div>
 
               <button
                 onClick={() => navigateImage('next')}
-                className="hidden md:flex bg-white/10 text-white p-4 rounded-full hover:bg-white/20 transition-all backdrop-blur-md border border-white/15 hover:scale-110"
+                className="hidden md:flex bg-white/10 text-white p-3.5 rounded-full hover:bg-white/20 transition-all backdrop-blur-md border border-white/15 hover:scale-110 min-w-[48px] min-h-[48px] items-center justify-center cursor-pointer shrink-0"
                 aria-label="Next image"
               >
-                <ArrowRight size={24} />
+                <ArrowRight size={22} />
               </button>
             </div>
 
-            {/* Mobile Navigation */}
-            <div className="flex md:hidden gap-8 mt-4">
-              <button
-                onClick={() => navigateImage('prev')}
-                className="bg-white/10 text-white p-3 rounded-full hover:bg-white/20 transition-all"
-                aria-label="Previous image"
-              >
-                <ArrowLeft size={20} />
-              </button>
-              <button
-                onClick={() => navigateImage('next')}
-                className="bg-white/10 text-white p-3 rounded-full hover:bg-white/20 transition-all"
-                aria-label="Next image"
-              >
-                <ArrowRight size={20} />
-              </button>
-            </div>
+            {/* Bottom Caption and Mobile Controls */}
+            <div className="w-full text-center px-4 space-y-3 shrink-0">
+              <div className="bg-black/60 backdrop-blur-md p-3 sm:p-4 rounded-xl max-w-xl mx-auto border border-white/10">
+                <h3 className="text-base sm:text-lg font-display font-bold text-white mb-0.5">
+                  {filteredImages[getCurrentIndex()]?.alt}
+                </h3>
+                <p className="text-white/80 text-xs line-clamp-2 max-w-lg mx-auto">
+                  {filteredImages[getCurrentIndex()]?.description}
+                </p>
+              </div>
 
-            <div className="text-white/60 mt-3 font-mono text-xs">
-              {getCurrentIndex() + 1} / {filteredImages.length}
+              {/* Mobile Navigation Controls */}
+              <div className="flex md:hidden justify-center items-center gap-6">
+                <button
+                  onClick={() => navigateImage('prev')}
+                  className="bg-white/15 text-white p-3 rounded-full hover:bg-white/25 transition-all min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
+                  aria-label="Previous image"
+                >
+                  <ArrowLeft size={18} />
+                </button>
+                <span className="text-white/60 font-mono text-xs">
+                  {getCurrentIndex() + 1} / {filteredImages.length}
+                </span>
+                <button
+                  onClick={() => navigateImage('next')}
+                  className="bg-white/15 text-white p-3 rounded-full hover:bg-white/25 transition-all min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
+                  aria-label="Next image"
+                >
+                  <ArrowRight size={18} />
+                </button>
+              </div>
             </div>
           </div>
         </div>

@@ -62,7 +62,7 @@ export default function FeaturesSection({ title, subtitle, content }: FeaturesSe
               </div>
 
               <div className="mt-6 pt-4 border-t border-stone-100 flex items-center text-xs font-bold text-amber-700 uppercase tracking-wider">
-                <span>Virgin Standard 0{idx + 1}</span>
+                <span>The Offbeat Standard 0{idx + 1}</span>
               </div>
             </div>
           ))}

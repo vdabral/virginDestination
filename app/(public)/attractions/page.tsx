@@ -6,9 +6,9 @@ import prisma from "@/lib/prisma";
 export const revalidate = 0;
 
 export const metadata = {
-  title: "Nearby Attractions | Virgin Destination Resort",
+  title: "Nearby Attractions | The Offbeat Himalayas Resort",
   description:
-    "Discover sacred monasteries, glacial lakes, high mountain passes, and therapeutic hot springs situated around Virgin Destination.",
+    "Discover sacred monasteries, glacial lakes, high mountain passes, and therapeutic hot springs situated around The Offbeat Himalayas.",
 };
 
 export default async function AttractionsDirectoryPage() {
@@ -47,7 +47,7 @@ export default async function AttractionsDirectoryPage() {
             <span>Discover The Region</span>
           </div>
           <h1 className="text-3xl md:text-5xl font-display font-extrabold text-white">
-            Nearby Attractions around Virgin Destination
+            Nearby Attractions around The Offbeat Himalayas
           </h1>
           <p className="text-gray-200 text-sm md:text-base leading-relaxed">
             Immerse yourself in rich Himalayan heritage, sacred glacial lakes, scenic passes, and mineral springs located just moments away from our resort sanctuary.

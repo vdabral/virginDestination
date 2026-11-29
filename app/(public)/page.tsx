@@ -14,9 +14,9 @@ import CallToAction from '@/components/home/CallToAction';
 import AdPopup from '@/components/common/AdPopup';
 
 export const metadata = {
-  title: 'Virgin Destination - Luxury Adventure Resort & Sanctuary',
+  title: 'The Offbeat Himalayas - Luxury Adventure Resort & Sanctuary',
   description:
-    'Experience the premier eco-luxury resort sanctuary at Virgin Destination with thrilling adventure sports, riverside retreats, and unmatched mountain vistas.',
+    'Experience the premier eco-luxury resort sanctuary at The Offbeat Himalayas with thrilling adventure sports, riverside retreats, and unmatched mountain vistas.',
 };
 
 export default function HomePage() {

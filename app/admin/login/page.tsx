@@ -36,7 +36,7 @@ export default function AdminLoginPage() {
       <div className="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-gray-900">Admin Login</h1>
-          <p className="text-gray-500 mt-2">Sign in to manage Virgin Destination</p>
+          <p className="text-gray-500 mt-2">Sign in to manage The Offbeat Himalayas</p>
         </div>
 
         {error && (
@@ -54,7 +54,7 @@ export default function AdminLoginPage() {
               onChange={(e) => setEmail(e.target.value)}
               required
               className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
-              placeholder="admin@virgindestination.com"
+              placeholder="admin@theoffbeathimalayas.com"
             />
           </div>
 

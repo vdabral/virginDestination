@@ -1,5 +1,5 @@
-// Virgin Destination Resort Data
-// This file contains curated data for Virgin Destination luxury eco-resort
+// The Offbeat Himalayas Resort Data
+// This file contains curated data for The Offbeat Himalayas luxury eco-resort
 
 export interface Activity {
   id: string;
@@ -61,7 +61,7 @@ export const heroSlides: SlideData[] = [
     id: 1,
     imageSrc: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1920&q=80',
     title: 'Majestic Himalayan Peaks',
-    subtitle: 'Discover the breathtaking beauty of Virgin Destination with pristine snow-capped mountains and serene valleys'
+    subtitle: 'Discover the breathtaking beauty of The Offbeat Himalayas with pristine snow-capped mountains and serene valleys'
   },
   {
     id: 2,
@@ -85,7 +85,7 @@ export const heroSlides: SlideData[] = [
     id: 5,
     imageSrc: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1920&q=80',
     title: 'Wildlife & Nature',
-    subtitle: 'Explore diverse flora and fauna in the untouched wilderness around Virgin Destination'
+    subtitle: 'Explore diverse flora and fauna in the untouched wilderness around The Offbeat Himalayas'
   }
 ];
 
@@ -304,7 +304,7 @@ export const teamMembers: TeamMember[] = [
   {
     name: 'Tenzin Dorje',
     role: 'Founder & CEO',
-    bio: 'With over 20 years of experience in mountain hospitality, Tenzin founded Virgin Destination with a vision to create authentic and sustainable luxury travel experiences.',
+    bio: 'With over 20 years of experience in mountain hospitality, Tenzin founded The Offbeat Himalayas with a vision to create authentic and sustainable luxury travel experiences.',
     image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80'
   },
   {
@@ -332,7 +332,7 @@ export const timeline: TimelineItem[] = [
   {
     year: '2010',
     title: 'Our Beginning',
-    description: 'Virgin Destination was founded with a small riverside retreat and a dream to share the magic of the mountains with the world.'
+    description: 'The Offbeat Himalayas was founded with a small riverside retreat and a dream to share the magic of the mountains with the world.'
   },
   {
     year: '2014',
@@ -358,10 +358,10 @@ export const timeline: TimelineItem[] = [
 
 // Contact Information
 export const contactInfo = {
-  location: 'Virgin Destination, Himachal Pradesh, India - 175001',
+  location: 'The Offbeat Himalayas, Himachal Pradesh, India - 175001',
   phone: '+91 9876543210',
   phone2: '+91 9876543211',
-  email: 'info@virgindestination.com',
+  email: 'info@theoffbeathimalayas.com',
   whatsapp: '+919876543210',
   address: 'Main Street, Manali, Himachal Pradesh, India',
   mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3375.7155091746!2d77.1865!3d32.2432!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39048708163fd03f%3A0x8129a80ebe5076cd!2sManali%2C%20Himachal%20Pradesh!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin'
@@ -369,10 +369,10 @@ export const contactInfo = {
 
 // Site Information
 export const siteInfo = {
-  name: 'Virgin Destination',
+  name: 'The Offbeat Himalayas',
   tagline: 'Where Untouched Wilderness Meets Pure Luxury',
-  description: 'Experience the premier eco-luxury resort sanctuary at Virgin Destination with curated adventures, luxury accommodations, and authentic hospitality.',
+  description: 'Experience the premier eco-luxury resort sanctuary at The Offbeat Himalayas with curated adventures, luxury accommodations, and authentic hospitality.',
   location: 'Himachal Pradesh, India',
-  region: 'Virgin Destination'
+  region: 'The Offbeat Himalayas'
 };
 

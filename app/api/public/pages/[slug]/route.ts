@@ -31,12 +31,12 @@ export async function GET(
               isEnabled: true,
               order: 1,
               content: {
-                heading: "Welcome to Virgin Destination",
+                heading: "Welcome to The Offbeat Himalayas",
                 subheading: "Experience nature like never before.",
                 priceBanner: "₹1499 / day"
               },
               images: [
-                { url: "https://images.unsplash.com/photo-1542314831-c6a4d14effd5?auto=format&fit=crop&q=80", alt: "Virgin Destination" }
+                { url: "https://images.unsplash.com/photo-1542314831-c6a4d14effd5?auto=format&fit=crop&q=80", alt: "The Offbeat Himalayas" }
               ],
               ctaButtons: [
                 { label: "Book Now", href: "/booking", primary: true },

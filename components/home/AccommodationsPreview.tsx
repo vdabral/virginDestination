@@ -97,7 +97,7 @@ export default function AccommodationsPreview() {
                     {acc.description}
                   </p>
                   <p className="text-green-700 dark:text-green-400 font-bold text-base mt-3">
-                    ₹{acc.price.toLocaleString()} per night
+                    ₹{acc.price.toLocaleString()} / person / night
                   </p>
                 </div>
 

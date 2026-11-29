@@ -70,10 +70,10 @@ export default function NearbyAttractions() {
             <span>Regional Highlights</span>
           </div>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-gray-900">
-            Nearby Attractions around Virgin Destination
+            Nearby Attractions around The Offbeat Himalayas
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto text-sm md:text-base">
-            Explore these fascinating destinations around Virgin Destination during your stay. Click any attraction to view full details in a new tab.
+            Explore these fascinating destinations around The Offbeat Himalayas during your stay. Click any attraction to view full details in a new tab.
           </p>
         </div>
 
@@ -120,12 +120,12 @@ export default function NearbyAttractions() {
                   </p>
                 </div>
 
-                <div className="pt-2 border-t border-gray-200/60 flex items-center justify-between">
+                <div className="pt-3 border-t border-gray-200/60 flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs text-green-700 font-semibold inline-flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
-                    <span>Day tour available & all text</span>
+                    <span>Day Tour Available</span>
                     <ArrowRight size={14} />
                   </span>
-                  <span className="text-[11px] bg-green-50 text-green-700 font-medium px-2 py-0.5 rounded border border-green-200/50">
+                  <span className="text-[11px] bg-green-50 text-green-700 font-medium px-2.5 py-1 rounded-md border border-green-200/50">
                     Explore Details
                   </span>
                 </div>

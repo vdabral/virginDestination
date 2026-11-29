@@ -364,7 +364,7 @@ export default function AccommodationsManager({
                   Capacity
                 </th>
                 <th className="px-6 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                  Price / Night
+                  Rate / Person / Night
                 </th>
                 <th className="px-6 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
                   Status
@@ -463,7 +463,7 @@ export default function AccommodationsManager({
 
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="text-sm font-bold text-gray-900">₹{acc.pricePerNight}</div>
-                        <div className="text-xs text-gray-400">per night</div>
+                        <div className="text-xs text-gray-400">per person / night</div>
                       </td>
 
                       <td className="px-6 py-4 whitespace-nowrap">
@@ -592,7 +592,7 @@ export default function AccommodationsManager({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-black text-gray-950 uppercase mb-1">
-                    Price per Night (₹) *
+                    Package Rate per Person / Night (₹) *
                   </label>
                   <input
                     id="acc-price-input"

@@ -103,7 +103,7 @@ export default function AboutPage() {
                 Our Mission & Vision
               </h2>
               <p className="text-muted-foreground text-lg leading-relaxed mb-8">
-                At {siteInfo.name}, we're on a mission to create transformative experiences that
+                At {siteInfo.name}, we&apos;re on a mission to create transformative experiences that
                 connect people with nature while preserving the pristine beauty of the Himalayas for
                 generations to come.
               </p>
@@ -119,7 +119,7 @@ export default function AboutPage() {
                     <h3 className="font-display text-xl font-semibold mb-2">Our Mission</h3>
                     <p className="text-muted-foreground">
                       To provide unforgettable, sustainable adventure experiences that educate and
-                      inspire a deep appreciation for nature's wonders.
+                      inspire a deep appreciation for nature&apos;s wonders.
                     </p>
                   </div>
                 </div>
@@ -222,49 +222,54 @@ export default function AboutPage() {
         </div>
 
         <div className="relative max-w-5xl mx-auto">
-          <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-0.5 bg-border transform md:translate-x-[-50%] hidden sm:block" />
+          {/* Continuous vertical timeline line connecting all milestones */}
+          <div className="hidden md:block absolute left-1/2 top-24 bottom-24 w-1 bg-green-600 -translate-x-1/2 rounded-full z-0" />
 
           <div className="space-y-12">
             {timeline.map((item, index) => (
               <div
                 key={index}
                 className={cn(
-                  'relative flex flex-col sm:flex-row items-center gap-8 animate-fade-in group',
+                  'relative flex flex-col md:flex-row items-center gap-6 md:gap-8 animate-fade-in group',
                   index % 2 === 0 ? 'md:flex-row-reverse text-left md:text-right' : 'text-left'
                 )}
               >
-                <div className="sm:w-1/2 w-full" />
+                {/* Spacer to balance the alternating layout */}
+                <div className="hidden md:block md:w-1/2 w-full" />
 
+                {/* Horizontal connector line linking spine to card */}
                 <div
                   className={cn(
-                    'hidden sm:block absolute top-1/2 w-8 h-0.5 bg-border transform -translate-y-1/2',
-                    index % 2 === 0 ? 'left-[calc(50%-2rem)] md:left-1/2' : 'right-[calc(50%-2rem)] md:right-1/2'
+                    'hidden md:block absolute top-1/2 w-8 h-1 bg-green-600 transform -translate-y-1/2 z-0',
+                    index % 2 === 0 ? 'right-1/2' : 'left-1/2'
                   )}
                 />
 
-                <div className="absolute left-[-20px] md:left-1/2 transform md:translate-x-[-50%] w-12 h-12 rounded-full bg-card border-4 border-green-600 text-green-700 flex items-center justify-center font-bold z-10 shadow-lg group-hover:scale-110 group-hover:bg-green-700 group-hover:text-white transition-all duration-300">
-                  <span className="text-xs">{item.year.slice(2)}</span>
+                {/* Milestone Node Badge */}
+                <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white dark:bg-gray-900 border-4 border-green-600 text-green-700 items-center justify-center font-bold z-10 shadow-lg group-hover:scale-110 group-hover:bg-green-700 group-hover:text-white transition-all duration-300">
+                  <span className="text-sm font-bold">{item.year.slice(2)}</span>
                 </div>
 
+                {/* Milestone Card */}
                 <div
                   className={cn(
-                    'sm:w-1/2 w-full bg-card p-8 rounded-xl shadow-sm border border-border hover:shadow-md transition-all duration-300 hover:-translate-y-1',
-                    index % 2 === 0 ? 'sm:pr-12' : 'sm:pl-12'
+                    'w-full md:w-1/2 bg-card p-6 md:p-8 rounded-xl shadow-sm border border-border hover:shadow-md transition-all duration-300 hover:-translate-y-1',
+                    index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'
                   )}
                 >
-                  <div className="flex sm:hidden items-center mb-3">
-                    <div className="w-10 h-10 rounded-full bg-green-700 text-white flex items-center justify-center mr-3 font-bold text-sm">
+                  <div className="flex md:hidden items-center mb-3">
+                    <div className="w-10 h-10 rounded-full bg-green-700 text-white flex items-center justify-center mr-3 font-bold text-sm shrink-0 shadow-sm">
                       {item.year}
                     </div>
                     <span className="font-display font-bold text-lg text-foreground">
                       {item.title}
                     </span>
                   </div>
-                  <div className="sm:block">
-                    <span className="font-display font-bold text-2xl hidden sm:block mb-2 text-green-700 dark:text-green-500">
+                  <div>
+                    <span className="font-display font-bold text-2xl hidden md:block mb-2 text-green-700 dark:text-green-500">
                       {item.year}
                     </span>
-                    <h3 className="text-xl font-semibold mb-3 text-foreground hidden sm:block">
+                    <h3 className="text-xl font-semibold mb-3 text-foreground hidden md:block">
                       {item.title}
                     </h3>
                     <p className="text-muted-foreground leading-relaxed text-sm">
@@ -381,7 +386,7 @@ export default function AboutPage() {
           </div>
 
           <div className="animate-slide-up">
-            <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-white dark:border-slate-800 rotate-2 hover:rotate-0 transition-transform duration-500">
+            <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-white dark:border-slate-800 rotate-0 md:rotate-2 hover:rotate-0 transition-transform duration-500">
               <iframe
                 src={contactInfo.mapEmbed}
                 width="100%"
@@ -406,10 +411,10 @@ export default function AboutPage() {
           <div className="max-w-3xl mx-auto animate-fade-in">
             <Sparkles className="w-12 h-12 mx-auto mb-6 text-yellow-300 opacity-80" />
             <h2 className="text-4xl md:text-5xl font-display font-bold mb-6 tracking-tight">
-              Ready to Experience Virgin Destination?
+              Ready to Experience The Offbeat Himalayas?
             </h2>
             <p className="text-xl mb-10 text-white/90 font-light">
-              Book your stay now and discover the magic of Virgin Destination with us.
+              Book your stay now and discover the magic of The Offbeat Himalayas with us.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link

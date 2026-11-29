@@ -4,13 +4,10 @@ import React, { useState, useRef } from "react";
 import {
   Upload,
   Link as LinkIcon,
-  X,
   Star,
   Plus,
-  Image as ImageIcon,
   Loader2,
   Trash2,
-  Check,
 } from "lucide-react";
 
 interface MultiImageUploaderProps {
@@ -211,11 +208,10 @@ export default function MultiImageUploader({
             {images.map((url, idx) => (
               <div
                 key={idx}
-                className={`group relative aspect-[4/3] rounded-xl overflow-hidden border bg-gray-100 shadow-xs transition-all ${
-                  idx === 0
+                className={`group relative aspect-[4/3] rounded-xl overflow-hidden border bg-gray-100 shadow-xs transition-all ${idx === 0
                     ? "ring-2 ring-blue-500 border-blue-500"
                     : "border-gray-200 hover:border-gray-400"
-                }`}
+                  }`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img

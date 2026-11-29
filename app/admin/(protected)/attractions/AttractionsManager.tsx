@@ -234,7 +234,7 @@ export default function AttractionsManager({
             Nearby Attractions
           </h1>
           <p className="text-sm text-gray-500">
-            Manage nearby sights around Virgin Destination. On the site, clicking an attraction opens in a new tab with its full details.
+            Manage nearby sights around The Offbeat Himalayas. On the site, clicking an attraction opens in a new tab with its full details.
           </p>
         </div>
 
@@ -539,7 +539,7 @@ export default function AttractionsManager({
                   className="w-4 h-4 rounded text-blue-600 border-gray-300 focus:ring-blue-500"
                 />
                 <label htmlFor="dayTourAvailable" className="text-xs text-gray-700 font-medium">
-                  Day Tour Available from Virgin Destination
+                  Day Tour Available from The Offbeat Himalayas
                 </label>
               </div>
 

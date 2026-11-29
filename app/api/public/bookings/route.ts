@@ -6,15 +6,17 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { customerName, phone, email, checkIn, checkOut, guestsAdults, guestsKids, promoCode, accommodationId } = body;
 
+    const rawCheckIn = checkIn || body.visitDate;
     // Very basic validation
-    if (!customerName || !phone || !email || !checkIn || !guestsAdults) {
+    if (!customerName || !phone || !email || !rawCheckIn || !guestsAdults) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
-    const inDate = new Date(checkIn);
+    const inDate = new Date(rawCheckIn);
     const outDate = checkOut ? new Date(checkOut) : new Date(inDate.getTime() + 24 * 60 * 60 * 1000);
     const nights = Math.max(1, Math.round((outDate.getTime() - inDate.getTime()) / (1000 * 60 * 60 * 24)));
 
+    const numAdults = Math.max(1, parseInt(guestsAdults?.toString() || '1', 10));
     let pricePerNight = 1499;
     let validAccId: number | null = null;
     if (accommodationId) {
@@ -26,21 +28,23 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    const subtotal = pricePerNight * nights;
+    const subtotal = validAccId
+      ? pricePerNight * numAdults * nights
+      : (parseFloat(body.total) || pricePerNight * numAdults * nights);
     let discount = 0;
-    
+
     // Validate the promoCode
     if (promoCode) {
-       const promo = await prisma.promoCode.findUnique({ where: { code: promoCode.toString().toUpperCase().trim() } });
-       if (promo && promo.isActive) {
-           if (!promo.minBookingAmount || subtotal >= promo.minBookingAmount) {
-             if (promo.discountType === 'PERCENT') {
-                 discount = (subtotal * promo.discountValue) / 100;
-             } else {
-                 discount = promo.discountValue;
-             }
-           }
-       }
+      const promo = await prisma.promoCode.findUnique({ where: { code: promoCode.toString().toUpperCase().trim() } });
+      if (promo && promo.isActive) {
+        if (!promo.minBookingAmount || subtotal >= promo.minBookingAmount) {
+          if (promo.discountType === 'PERCENT') {
+            discount = (subtotal * promo.discountValue) / 100;
+          } else {
+            discount = promo.discountValue;
+          }
+        }
+      }
     }
 
     const total = Math.max(0, subtotal - discount);
@@ -52,6 +56,7 @@ export async function POST(request: NextRequest) {
         email: email.trim(),
         checkIn: inDate,
         checkOut: outDate,
+        visitDate: body.visitDate ? new Date(body.visitDate) : inDate,
         guestsAdults: parseInt(guestsAdults, 10),
         guestsKids: parseInt(guestsKids || '0', 10),
         accommodationId: validAccId,

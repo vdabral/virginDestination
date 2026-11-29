@@ -61,23 +61,23 @@ export default function ActivityCard({
         </div>
       </div>
 
-      <div className="p-6 md:p-8 flex-1 flex flex-col justify-between">
+      <div className="p-4 sm:p-6 md:p-8 flex-1 flex flex-col justify-between">
         <div>
           <div className="flex justify-between items-start mb-3 gap-2">
-            <h3 className="text-2xl font-display font-bold group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">
+            <h3 className="text-xl sm:text-2xl font-display font-bold group-hover:text-green-700 dark:group-hover:text-green-400 transition-colors">
               {title}
             </h3>
-            <div className="flex items-center bg-muted px-2.5 py-1 rounded-md">
+            <div className="flex items-center bg-muted px-2.5 py-1 rounded-md shrink-0">
               <Star size={14} className="text-yellow-500 mr-1 fill-yellow-500" />
               <span className="font-semibold text-sm">{rating.toFixed(1)}</span>
             </div>
           </div>
 
-          <p className="text-muted-foreground mb-6 line-clamp-2 leading-relaxed text-sm">
+          <p className="text-muted-foreground mb-4 sm:mb-6 line-clamp-2 leading-relaxed text-xs sm:text-sm">
             {description}
           </p>
 
-          <div className="flex flex-wrap gap-3 text-xs text-muted-foreground mb-6">
+          <div className="flex flex-wrap gap-2 sm:gap-3 text-xs text-muted-foreground mb-4 sm:mb-6">
             <div className="flex items-center bg-muted/60 px-3 py-1.5 rounded-full border border-border/50">
               <Clock size={14} className="mr-2 text-green-600" />
               {duration}
@@ -89,19 +89,19 @@ export default function ActivityCard({
           </div>
         </div>
 
-        <div className="mt-auto pt-6 border-t border-border/50 flex items-center justify-between">
+        <div className="mt-auto pt-4 sm:pt-6 border-t border-border/50 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="text-[11px] text-muted-foreground uppercase tracking-wider block">
+            <span className="text-[10px] sm:text-[11px] text-muted-foreground uppercase tracking-wider block">
               Starting from
             </span>
-            <div className="text-2xl font-bold text-green-700 dark:text-green-400">
+            <div className="text-xl sm:text-2xl font-bold text-green-700 dark:text-green-400">
               ₹{price * 83}
             </div>
           </div>
 
           <Link
             href={`/booking?activity=${encodeURIComponent(id)}`}
-            className="inline-flex items-center gap-2 px-6 py-2.5 bg-green-700 hover:bg-green-800 text-white rounded-xl font-medium text-sm transition shadow-md hover:scale-105"
+            className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-2.5 bg-green-700 hover:bg-green-800 text-white rounded-xl font-medium text-xs sm:text-sm transition shadow-md hover:scale-105 min-h-[42px]"
           >
             <span>Book Now</span>
             <ArrowRight size={16} />

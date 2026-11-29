@@ -33,7 +33,7 @@ export default function ContactPage() {
         "You can book activities and accommodations directly through our website's booking page, or reach our concierge team via phone, WhatsApp, or email. We recommend reserving at least 24-48 hours in advance.",
     },
     {
-      question: "What's the best time to visit Virgin Destination?",
+      question: "What's the best time to visit The Offbeat Himalayas?",
       answer:
         'The best time to visit is from March to June for crisp blossoms and river activities, and September to November for crystal clear mountain peaks. Winter months (December to February) are magical for snow lovers and cozy fireside retreats.',
     },

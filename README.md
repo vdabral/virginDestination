@@ -1,8 +1,8 @@
-# Virgin Destination
+# The Offbeat Himalayas
 
 A modern, full-stack tourism and hospitality platform built with **Next.js, TypeScript, Prisma, and PostgreSQL**.
 
-Virgin Destination provides a customer-facing travel and accommodation website along with a protected admin dashboard for managing accommodations, bookings, activities, galleries, promotional codes, and destination content.
+The Offbeat Himalayas provides a customer-facing travel and accommodation website along with a protected admin dashboard for managing accommodations, bookings, activities, galleries, promotional codes, and destination content.
 
 ## 🌐 Live Demo
 

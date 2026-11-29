@@ -23,7 +23,7 @@ interface AttractionPageProps {
 export async function generateMetadata({ params }: AttractionPageProps) {
   const { id } = await params;
   const attractionId = parseInt(id, 10);
-  if (isNaN(attractionId)) return { title: "Attraction - Virgin Destination" };
+  if (isNaN(attractionId)) return { title: "Attraction - The Offbeat Himalayas" };
 
   const attraction = await prisma.attraction.findUnique({
     where: { id: attractionId },
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: AttractionPageProps) {
   if (!attraction) return { title: "Attraction Not Found" };
 
   return {
-    title: `${attraction.title} | Nearby Attractions - Virgin Destination`,
+    title: `${attraction.title} | Nearby Attractions - The Offbeat Himalayas`,
     description: attraction.description,
   };
 }
@@ -61,33 +61,33 @@ export default async function AttractionDetailPage({ params }: AttractionPagePro
   const highlights = Array.isArray(attraction.highlights)
     ? (attraction.highlights as string[])
     : [
-        "Scenic Himalayan Mountain Panorama",
-        "Expert Day Excursion Guides",
-        "Photography & Nature Walking",
-        "Round-trip Transport Available",
-      ];
+      "Scenic Himalayan Mountain Panorama",
+      "Expert Day Excursion Guides",
+      "Photography & Nature Walking",
+      "Round-trip Transport Available",
+    ];
 
   const attractionImages: string[] = Array.isArray(attraction.images) && (attraction.images as string[]).length > 0
     ? (attraction.images as string[])
     : attraction.imageId
-    ? [attraction.imageId]
-    : [];
+      ? [attraction.imageId]
+      : [];
 
   const fullStory =
     attraction.fullDetails ||
-    `${attraction.description} Located just ${attraction.distanceKmText} from Virgin Destination, this remarkable attraction offers visitors a deep connection with the untamed beauty and cultural richness of the Himalayas. Our resort concierge provides personalized day-tour arrangements, packed gourmet trail lunches, and private chauffeur-driven vehicles.`;
+    `${attraction.description} Located just ${attraction.distanceKmText} from The Offbeat Himalayas, this remarkable attraction offers visitors a deep connection with the untamed beauty and cultural richness of the Himalayas. Our resort concierge provides personalized day-tour arrangements, packed gourmet trail lunches, and private chauffeur-driven vehicles.`;
 
   return (
     <div className="bg-gray-50 min-h-screen text-gray-900 pb-20">
       {/* Top Banner / Breadcrumb */}
       <div className="bg-white border-b border-gray-200">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+        <div className="container mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-green-700 transition"
+            className="inline-flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-green-700 transition min-h-[36px]"
           >
             <ArrowLeft size={16} />
-            <span>Back to Virgin Destination</span>
+            <span>Back to The Offbeat Himalayas</span>
           </Link>
           <div className="flex items-center gap-3">
             <span className="text-xs bg-green-100 text-green-800 font-semibold px-3 py-1 rounded-full flex items-center gap-1.5">
@@ -99,7 +99,7 @@ export default async function AttractionDetailPage({ params }: AttractionPagePro
       </div>
 
       {/* Hero Header */}
-      <section className="relative h-[48vh] md:h-[58vh] min-h-[380px] w-full bg-gray-900 overflow-hidden">
+      <section className="relative h-[48vh] md:h-[58vh] min-h-[360px] w-full bg-gray-900 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={
@@ -112,16 +112,16 @@ export default async function AttractionDetailPage({ params }: AttractionPagePro
         <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/40 to-transparent" />
 
         <div className="absolute bottom-0 inset-x-0">
-          <div className="container mx-auto px-4 pb-10 text-white">
-            <div className="max-w-3xl space-y-3">
+          <div className="container mx-auto px-4 pb-8 sm:pb-10 text-white">
+            <div className="max-w-3xl space-y-2.5 sm:space-y-3">
               <div className="inline-flex items-center gap-2 bg-black/40 backdrop-blur-md px-3 py-1 rounded-full border border-white/20 text-xs font-medium text-green-400">
                 <Compass size={14} />
                 <span>Nearby Destination Spotlight</span>
               </div>
-              <h1 className="text-3xl md:text-5xl font-display font-extrabold text-white leading-tight">
+              <h1 className="text-2xl sm:text-4xl md:text-5xl font-display font-extrabold text-white leading-tight">
                 {attraction.title}
               </h1>
-              <p className="text-gray-200 text-base md:text-lg leading-relaxed max-w-2xl">
+              <p className="text-gray-200 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl">
                 {attraction.description}
               </p>
             </div>
@@ -261,7 +261,7 @@ export default async function AttractionDetailPage({ params }: AttractionPagePro
                 </Link>
 
                 <a
-                  href={`https://wa.me/919999999999?text=${encodeURIComponent(`Hello Virgin Destination! I would like details and pricing for visiting ${attraction.title} during my stay.`)}`}
+                  href={`https://wa.me/919999999999?text=${encodeURIComponent(`Hello The Offbeat Himalayas! I would like details and pricing for visiting ${attraction.title} during my stay.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-3 px-4 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 transition"
@@ -298,7 +298,7 @@ export default async function AttractionDetailPage({ params }: AttractionPagePro
                   More Nearby Attractions
                 </h2>
                 <p className="text-sm text-gray-600">
-                  Continue exploring sights around Virgin Destination
+                  Continue exploring sights around The Offbeat Himalayas
                 </p>
               </div>
               <Link

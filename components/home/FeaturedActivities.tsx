@@ -73,7 +73,7 @@ export default function FeaturedActivities() {
           Featured Experiences
         </h2>
         <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-sm md:text-base">
-          Discover the thrill and tranquility of our curated adventures at Virgin Destination. Click any experience to open details in a new tab.
+          Discover the thrill and tranquility of our curated adventures at The Offbeat Himalayas. Click any experience to open details in a new tab.
         </p>
       </div>
 

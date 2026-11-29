@@ -32,7 +32,7 @@ export default function AddSectionModal({
   const [subtitle, setSubtitle] = useState("");
 
   // HERO specific fields
-  const [heading, setHeading] = useState("Welcome to Virgin Destination");
+  const [heading, setHeading] = useState("Welcome to The Offbeat Himalayas");
   const [subheading, setSubheading] = useState("Experience raw untouched nature in the Himalayan foothills.");
   const [priceBanner, setPriceBanner] = useState("₹1499 / day");
   const [imageUrl, setImageUrl] = useState("https://images.unsplash.com/photo-1542314831-c6a4d14effd5?auto=format&fit=crop&q=80");
@@ -315,7 +315,7 @@ export default function AddSectionModal({
                       required
                       value={heading}
                       onChange={(e) => setHeading(e.target.value)}
-                      placeholder="Welcome to Virgin Destination"
+                      placeholder="Welcome to The Offbeat Himalayas"
                       className="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-base font-bold text-gray-950 placeholder:text-gray-400 bg-white shadow-xs focus:ring-4 focus:ring-blue-100 focus:border-blue-600 focus:outline-none"
                     />
                   </div>
